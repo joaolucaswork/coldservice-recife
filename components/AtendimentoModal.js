@@ -279,7 +279,7 @@ export default function AtendimentoModal({
 
   // Abrir WhatsApp
   const openWhatsApp = useCallback(() => {
-    trackLigacaoTelefone();
+    trackLigacaoTelefone("whatsapp-modal");
     let message = `Olá! Sou ${name || 'cliente'} e estou aguardando o atendimento de urgência.`;
     if (customerLocation) {
       message += `\n\nMinha localização: https://maps.google.com/?q=${customerLocation.latitude},${customerLocation.longitude}`;

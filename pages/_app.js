@@ -10,7 +10,9 @@ export default function App({ Component, pageProps }) {
     const handleClick = (e) => {
       const anchor = e.target?.closest?.('a[href^="tel:"], a[href*="wa.me"]');
       if (anchor) {
-        trackLigacaoTelefone();
+        const href = anchor.getAttribute("href") || "";
+        const source = href.startsWith("tel:") ? "tel" : "whatsapp";
+        trackLigacaoTelefone(source);
       }
     };
     document.addEventListener("click", handleClick);
