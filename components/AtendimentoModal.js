@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { trackLigacaoTelefone } from '@/lib/oaiq';
 
 /**
  * AtendimentoModal - Sistema de Atendimento Urgente
@@ -278,6 +279,7 @@ export default function AtendimentoModal({
 
   // Abrir WhatsApp
   const openWhatsApp = useCallback(() => {
+    trackLigacaoTelefone();
     let message = `Olá! Sou ${name || 'cliente'} e estou aguardando o atendimento de urgência.`;
     if (customerLocation) {
       message += `\n\nMinha localização: https://maps.google.com/?q=${customerLocation.latitude},${customerLocation.longitude}`;
