@@ -6,10 +6,10 @@
    ============================================ */
 
 @theme {
-  /* Typography - Distinctive font stack (self-hosted via next/font/google) */
-  --font-family-display: var(--font-archivo-black), "Archivo Black", "Impact", system-ui, sans-serif;
-  --font-family-sans: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-family-mono: var(--font-jetbrains-mono), "JetBrains Mono", "Fira Code", monospace;
+  /* Typography - Distinctive font stack */
+  --font-family-display: "Archivo Black", "Impact", system-ui, sans-serif;
+  --font-family-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-family-mono: "JetBrains Mono", "Fira Code", monospace;
 
   /* Primary Palette - Deep Industrial Blue */
   --color-navy-950: #0a0f1a;
