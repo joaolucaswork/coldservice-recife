@@ -1,7 +1,12 @@
-import { siteConfig } from "@/lib/content";
+import { siteConfig, googleReviews } from "@/lib/content";
 
-export default function Footer() {
+export default function Footer({ googleData }) {
   const currentYear = new Date().getFullYear();
+
+  // WHY: prova social dinâmica com fallback seguro.
+  const rating = googleData?.rating ?? googleReviews.rating;
+  const totalReviews = googleData?.totalReviews ?? googleReviews.totalReviews;
+  const profileUrl = googleData?.url ?? siteConfig.googleMapsUrl;
 
   const navLinks = [
     { href: "#servicos", label: "Serviços" },
@@ -39,16 +44,21 @@ export default function Footer() {
               Especialistas em conserto de geladeiras, máquinas de lavar, cervejeiras, expositores e balcão frio em Recife e região metropolitana. Atendimento rápido, técnicos qualificados e garantia em todos os serviços.
             </p>
             {/* Social proof */}
-            <div className="flex items-center gap-2">
+            <a
+              href={profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
+            >
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
-                  <svg key={i} className="w-4 h-4 text-[#f59e0b]" fill="currentColor" viewBox="0 0 20 20">
+                  <svg key={i} className={`w-4 h-4 ${i < Math.round(Number(rating) || 0) ? "text-[#f59e0b]" : "text-[#dee2e6]/40"}`} fill="currentColor" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                   </svg>
                 ))}
               </div>
-              <span className="text-[#9dd1f1]/60 text-sm">+500 clientes satisfeitos</span>
-            </div>
+              <span className="text-[#9dd1f1]/60 text-sm">{Number(rating).toFixed(1)} no Google ({totalReviews} {totalReviews === 1 ? "avaliação" : "avaliações"})</span>
+            </a>
           </div>
 
           {/* Quick Links */}
@@ -78,7 +88,7 @@ export default function Footer() {
                   href={`tel:${siteConfig.phoneClean}`}
                   className="flex items-center gap-3 text-[#9dd1f1]/60 hover:text-white transition-colors group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1a2744] to-[#131d35] border border-[#243556] flex items-center justify-center group-hover:border-[#ff6b35]/30 transition-colors">
+                  <div className="w-10 h-10 flex-shrink-0 rounded-xl bg-gradient-to-br from-[#1a2744] to-[#131d35] border border-[#243556] flex items-center justify-center group-hover:border-[#ff6b35]/30 transition-colors">
                     <svg className="w-4 h-4 text-[#ff6b35]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
@@ -91,7 +101,7 @@ export default function Footer() {
                   href={`mailto:${siteConfig.email}`}
                   className="flex items-center gap-3 text-[#9dd1f1]/60 hover:text-white transition-colors group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1a2744] to-[#131d35] border border-[#243556] flex items-center justify-center group-hover:border-[#6bb8e8]/30 transition-colors">
+                  <div className="w-10 h-10 flex-shrink-0 rounded-xl bg-gradient-to-br from-[#1a2744] to-[#131d35] border border-[#243556] flex items-center justify-center group-hover:border-[#6bb8e8]/30 transition-colors">
                     <svg className="w-4 h-4 text-[#6bb8e8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
@@ -99,17 +109,24 @@ export default function Footer() {
                   <span className="text-sm break-all">{siteConfig.email}</span>
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-[#9dd1f1]/60">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1a2744] to-[#131d35] border border-[#243556] flex items-center justify-center">
-                  <svg className="w-4 h-4 text-[#9dd1f1]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </div>
-                <span className="text-sm">{siteConfig.address}</span>
+              <li>
+                <a
+                  href={profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-[#9dd1f1]/60 hover:text-white transition-colors group"
+                >
+                  <div className="w-10 h-10 flex-shrink-0 rounded-xl bg-gradient-to-br from-[#1a2744] to-[#131d35] border border-[#243556] flex items-center justify-center group-hover:border-[#6bb8e8]/30 transition-colors">
+                    <svg className="w-4 h-4 text-[#9dd1f1]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <span className="text-sm">{siteConfig.address}</span>
+                </a>
               </li>
               <li className="flex items-center gap-3 text-[#9dd1f1]/60">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1a2744] to-[#131d35] border border-[#243556] flex items-center justify-center">
+                <div className="w-10 h-10 flex-shrink-0 rounded-xl bg-gradient-to-br from-[#1a2744] to-[#131d35] border border-[#243556] flex items-center justify-center">
                   <svg className="w-4 h-4 text-[#9dd1f1]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>

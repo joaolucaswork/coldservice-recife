@@ -160,8 +160,36 @@ async function reverseGeocode(lat, lng) {
   return null;
 }
 
-export default function Hero({ content, onOpenAtendimento, onLocationUpdate }) {
+function HeroReviewAvatar({ review, fallbackInitial }) {
+  const [imgError, setImgError] = useState(false);
+  const initial = (review?.name?.charAt(0) || fallbackInitial || "?").toUpperCase();
+
+  if (review?.authorPhotoUrl && !imgError) {
+    return (
+      <img
+        src={review.authorPhotoUrl}
+        alt={review.name || "Avaliação no Google"}
+        referrerPolicy="no-referrer"
+        loading="lazy"
+        onError={() => setImgError(true)}
+        className="w-8 h-8 rounded-full object-cover border-2 border-[#0d1526]"
+      />
+    );
+  }
+  return (
+    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1a2744] to-[#243556] border-2 border-[#0d1526] flex items-center justify-center text-[#9dd1f1] font-bold text-xs">
+      {initial}
+    </div>
+  );
+}
+
+export default function Hero({ content, onOpenAtendimento, onLocationUpdate, googleData }) {
   const { headline, subheadline, ctaText, urgencyBadge } = content.hero;
+
+  // WHY: dados reais do Google com fallback seguro para o mock estático.
+  const rating = googleData?.rating ?? googleReviews.rating;
+  const totalReviews = googleData?.totalReviews ?? googleReviews.totalReviews;
+  const googleReviewsList = Array.isArray(googleData?.reviews) ? googleData.reviews : [];
 
   const [userLocation, setUserLocation] = useState(null);
   const [neighborhood, setNeighborhood] = useState(null);
@@ -513,31 +541,30 @@ export default function Hero({ content, onOpenAtendimento, onLocationUpdate }) {
             </div>
 
             {/* Google Reviews Badge */}
-            <div className="flex items-center justify-center lg:justify-start gap-3">
+            <a href="#depoimentos" className="inline-flex items-center justify-center lg:justify-start gap-3 hover:opacity-90 transition-opacity">
               <div className="flex -space-x-2">
-                {[...Array(4)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1a2744] to-[#243556] border-2 border-[#0d1526] flex items-center justify-center text-[#9dd1f1] font-bold text-xs"
-                  >
-                    {["M", "J", "A", "C"][i]}
-                  </div>
+                {[0, 1, 2, 3].map((i) => (
+                  <HeroReviewAvatar
+                    key={googleReviewsList[i]?.id ?? i}
+                    review={googleReviewsList[i]}
+                    fallbackInitial={["M", "J", "A", "C"][i]}
+                  />
                 ))}
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-1">
                   <div className="flex">
                     {[...Array(5)].map((_, i) => (
-                      <svg key={i} className="w-3.5 h-3.5 text-[#f59e0b]" fill="currentColor" viewBox="0 0 20 20">
+                      <svg key={i} className={`w-3.5 h-3.5 ${i < Math.round(Number(rating) || 0) ? "text-[#f59e0b]" : "text-[#dee2e6]/40"}`} fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                       </svg>
                     ))}
                   </div>
-                  <span className="font-mono font-bold text-white text-sm">{googleReviews.rating}</span>
+                  <span className="font-mono font-bold text-white text-sm">{Number(rating).toFixed(1)}</span>
                 </div>
-                <span className="text-xs text-[#9dd1f1]/60">{googleReviews.totalReviews} avaliações no Google</span>
+                <span className="text-xs text-[#9dd1f1]/60">{totalReviews} {totalReviews === 1 ? "avaliação no Google" : "avaliações no Google"}</span>
               </div>
-            </div>
+            </a>
           </div>
 
           {/* Hero Visual - Operations Dashboard */}

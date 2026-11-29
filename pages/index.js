@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import Head from "next/head";
 import { getPersonalizedContent } from "@/lib/dtr";
-import { siteConfig, googleReviews } from "@/lib/content";
+import { siteConfig } from "@/lib/content";
+import { getGoogleBusinessData } from "@/lib/google-business";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import TrustBadges from "@/components/TrustBadges";
@@ -15,7 +16,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import AtendimentoModal from "@/components/AtendimentoModal";
 
-export default function Home({ personalizedContent, keyword }) {
+export default function Home({ personalizedContent, keyword, googleData }) {
   const content = personalizedContent;
   const [isAtendimentoOpen, setIsAtendimentoOpen] = useState(false);
   const [isAtendimentoMinimized, setIsAtendimentoMinimized] = useState(false);
@@ -38,6 +39,13 @@ export default function Home({ personalizedContent, keyword }) {
     : siteConfig.siteUrl;
 
   // Structured data for LocalBusiness
+  // WHY: endereço/coordenadas/hasMap/sameAs reais + aggregateRating dinâmico (só se válido).
+  const hasValidRating =
+    googleData &&
+    typeof googleData.rating === "number" &&
+    googleData.rating > 0 &&
+    typeof googleData.totalReviews === "number" &&
+    googleData.totalReviews > 0;
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -47,28 +55,46 @@ export default function Home({ personalizedContent, keyword }) {
     url: siteConfig.siteUrl,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Recife",
+      streetAddress: "Rua José Izídio da Silva, 202 - Alto Santo Antônio",
+      addressLocality: "Camaragibe",
       addressRegion: "PE",
+      postalCode: "54762-750",
       addressCountry: "BR",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: -8.0476,
-      longitude: -34.877,
+      latitude: siteConfig.geo.latitude,
+      longitude: siteConfig.geo.longitude,
     },
+    hasMap: googleData?.url ?? siteConfig.googleMapsUrl,
+    sameAs: [googleData?.url ?? siteConfig.googleMapsUrl],
     openingHours: "Mo-Sa 08:00-18:00",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: googleReviews.rating,
-      reviewCount: googleReviews.totalReviews,
-    },
+    ...(hasValidRating
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: googleData.rating,
+            reviewCount: googleData.totalReviews,
+            bestRating: 5,
+            worstRating: 1,
+          },
+        }
+      : {}),
     priceRange: "$$",
+    areaServed: [
+      "Recife",
+      "Camaragibe",
+      "Olinda",
+      "Jaboatão dos Guararapes",
+      "São Lourenço da Mata",
+      "Abreu e Lima",
+    ],
     serviceArea: {
       "@type": "GeoCircle",
       geoMidpoint: {
         "@type": "GeoCoordinates",
-        latitude: -8.0476,
-        longitude: -34.877,
+        latitude: siteConfig.geo.latitude,
+        longitude: siteConfig.geo.longitude,
       },
       geoRadius: "50000",
     },
@@ -137,16 +163,17 @@ export default function Home({ personalizedContent, keyword }) {
             content={content}
             onOpenAtendimento={() => setIsAtendimentoOpen(true)}
             onLocationUpdate={setUserLocation}
+            googleData={googleData}
           />
           <TrustBadges />
           <Services highlightedService={content.services?.highlightedService} />
           <HowItWorks />
-          <Testimonials />
+          <Testimonials googleData={googleData} />
           <FAQ />
           <ServiceAreas />
           <Contact />
         </main>
-        <Footer />
+        <Footer googleData={googleData} />
         <WhatsAppFloat />
 
         {/* Modal de Atendimento Urgente */}
@@ -167,14 +194,25 @@ export default function Home({ personalizedContent, keyword }) {
 }
 
 // Server-side props for DTR
-export async function getServerSideProps({ query }) {
+export async function getServerSideProps({ query, res }) {
   const keyword = query.keyword || null;
   const personalizedContent = getPersonalizedContent(keyword);
+  const googleData = await getGoogleBusinessData();
+
+  // WHY: alivia chamadas ao Google e acelera TTFB das landings de Ads.
+  // Seguro: depende só de query.keyword (páginas quase estáticas por keyword).
+  res.setHeader(
+    "Cache-Control",
+    googleData.source === "google"
+      ? "public, s-maxage=3600, stale-while-revalidate=86400"
+      : "public, s-maxage=300, stale-while-revalidate=600"
+  );
 
   return {
     props: {
       personalizedContent,
       keyword,
+      googleData,
     },
   };
 }
