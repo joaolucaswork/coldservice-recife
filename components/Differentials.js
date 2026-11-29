@@ -101,7 +101,7 @@ export default function Differentials() {
             </div>
             <div className="text-left">
               <p className="text-white font-bold text-lg">Satisfação Garantida</p>
-              <p className="text-[#9dd1f1]/70 text-sm">Mais de 500 clientes satisfeitos em Recife</p>
+              <p className="text-[#9dd1f1]/80 text-sm">Mais de 5.000 clientes atendidos em Recife e Região</p>
             </div>
           </div>
         </div>

@@ -1,5 +1,25 @@
+import Link from "next/link";
 import { serviceAreas, siteConfig } from "@/lib/content";
 import { buildWhatsAppUrl } from "@/lib/dtr";
+
+const REGION_LINK_MAP = {
+  "Boa Viagem": "/regioes/boa-viagem",
+  "Casa Forte": "/regioes/casa-forte",
+  "Espinheiro": "/regioes/espinheiro-e-gracas",
+  "Graças": "/regioes/espinheiro-e-gracas",
+  "Aflitos": "/regioes/espinheiro-e-gracas",
+  "Madalena": "/regioes/madalena-e-torre",
+  "Torre": "/regioes/madalena-e-torre",
+  "Várzea": "/regioes/madalena-e-torre",
+  "Boa Vista": "/regioes/recife",
+  "Camaragibe": "/regioes/camaragibe",
+  "Olinda": "/regioes/olinda",
+  "Jaboatão dos Guararapes": "/regioes/jaboatao-dos-guararapes",
+  "São Lourenço da Mata": "/regioes/sao-lourenco-da-mata",
+  "Paulista": "/regioes/paulista-e-abreu-e-lima",
+  "Abreu e Lima": "/regioes/paulista-e-abreu-e-lima",
+  "Paudalho": "/regioes/sao-lourenco-da-mata",
+};
 
 export default function ServiceAreas() {
   return (
@@ -43,14 +63,28 @@ export default function ServiceAreas() {
 
               {/* Neighborhoods */}
               <div className="flex flex-wrap gap-2">
-                {zone.neighborhoods.map((neighborhood, nIndex) => (
-                  <span
-                    key={nIndex}
-                    className="inline-block px-3 py-1 bg-[#f8f9fa] text-[#6c757d] text-sm rounded-lg hover:bg-[#e8f4fc] hover:text-[#1a2744] transition-colors cursor-default"
-                  >
-                    {neighborhood}
-                  </span>
-                ))}
+                {zone.neighborhoods.map((neighborhood, nIndex) => {
+                  const regionHref = REGION_LINK_MAP[neighborhood];
+                  if (regionHref) {
+                    return (
+                      <Link
+                        key={nIndex}
+                        href={regionHref}
+                        className="inline-block px-3 py-1 bg-[#f8f9fa] text-[#343a40] text-sm rounded-lg hover:bg-[#e8f4fc] hover:text-[#1a2744] font-medium transition-colors"
+                      >
+                        {neighborhood}
+                      </Link>
+                    );
+                  }
+                  return (
+                    <span
+                      key={nIndex}
+                      className="inline-block px-3 py-1 bg-[#f8f9fa] text-[#495057] text-sm rounded-lg"
+                    >
+                      {neighborhood}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           ))}
@@ -77,7 +111,7 @@ export default function ServiceAreas() {
                 {siteConfig.phone}
               </a>
               <a
-                href={buildWhatsAppUrl(siteConfig.whatsapp, { message: "Olá! Gostaria de saber se vocês atendem minha região." })}
+                href={buildWhatsAppUrl(siteConfig.whatsapp, "Olá! Gostaria de saber se vocês atendem minha região.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 bg-[#128c4a] hover:bg-[#0d6e3a] text-white px-8 py-4 rounded-xl font-bold transition-all duration-300 hover:scale-105"

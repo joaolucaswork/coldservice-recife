@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { siteConfig } from "@/lib/content";
 
-export default function Header() {
+export default function Header({ solid = false }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -14,18 +15,18 @@ export default function Header() {
   }, []);
 
   const navLinks = [
-    { href: "#servicos", label: "Serviços" },
-    { href: "#sobre", label: "Sobre" },
-    { href: "#diferenciais", label: "Diferenciais" },
-    { href: "#depoimentos", label: "Depoimentos" },
-    { href: "#faq", label: "FAQ" },
-    { href: "#contato", label: "Contato" },
+    { href: "/#servicos", label: "Serviços" },
+    { href: "/#sobre", label: "Sobre" },
+    { href: "/#diferenciais", label: "Diferenciais" },
+    { href: "/#depoimentos", label: "Depoimentos" },
+    { href: "/#faq", label: "FAQ" },
+    { href: "/#contato", label: "Contato" },
   ];
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || mobileMenuOpen
+        solid || scrolled || mobileMenuOpen
           ? "bg-[#0d1526]/95 backdrop-blur-md shadow-lg shadow-black/10"
           : "bg-transparent"
       }`}
@@ -33,11 +34,11 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-3 group">
+          <Link href="/" className="flex items-center gap-3 group" aria-label="Cold Service Refrigeração - Página Inicial">
             <div className="relative w-11 h-11">
               <img
                 src="/logo.png"
-                alt="Cold Service Refrigeração"
+                alt="Logo Cold Service Refrigeração"
                 width={44}
                 height={44}
                 className="w-11 h-11 object-contain transform group-hover:scale-110 transition-transform duration-300 drop-shadow-lg"
@@ -47,19 +48,19 @@ export default function Header() {
               <span className="block text-lg font-bold text-white leading-tight">Cold Service</span>
               <span className="block text-xs text-[#9dd1f1] uppercase tracking-wider">Refrigeração</span>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Navegação principal">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
-                className="relative px-4 py-2 text-sm font-medium text-white/80 hover:text-white transition-colors group"
+                className="relative px-4 py-2 text-sm font-medium text-white/85 hover:text-white transition-colors group"
               >
                 {link.label}
                 <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-[#6bb8e8] to-[#ff6b35] group-hover:w-full group-hover:left-0 transition-all duration-300" />
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -125,9 +126,9 @@ export default function Header() {
             mobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
-          <nav className="py-4 space-y-1 border-t border-white/10" role="navigation" aria-label="Menu mobile">
+          <nav className="py-4 space-y-1 border-t border-white/10" aria-label="Menu mobile">
             {navLinks.map((link, index) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
@@ -135,7 +136,7 @@ export default function Header() {
                 style={{ animationDelay: `${index * 50}ms` }}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

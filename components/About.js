@@ -56,15 +56,15 @@ export default function About() {
             {/* Floating stats */}
             <div className="absolute -bottom-8 -right-8 lg:right-0 animate-float">
               <div className="bg-white rounded-2xl shadow-2xl p-6">
-                <p className="font-mono text-4xl font-bold text-[#ff6b35]">+500</p>
-                <p className="text-[#6c757d] text-sm font-medium">Clientes atendidos</p>
+                <p className="font-mono text-4xl font-bold text-[#c54a1c]">{siteConfig.stats.clientsServed}</p>
+                <p className="text-[#495057] text-sm font-medium">Clientes atendidos</p>
               </div>
             </div>
 
             <div className="absolute -top-4 -left-4 lg:left-8 animate-float" style={{ animationDelay: "1.5s" }}>
-              <div className="bg-gradient-to-br from-[#6bb8e8] to-[#4a9ed4] rounded-2xl shadow-2xl p-4 text-white">
-                <p className="font-mono text-2xl font-bold">10+</p>
-                <p className="text-sm opacity-90">Anos de experiência</p>
+              <div className="bg-gradient-to-br from-[#1a2744] to-[#131d35] border border-[#6bb8e8]/30 rounded-2xl shadow-2xl p-4 text-white">
+                <p className="font-mono text-2xl font-bold text-[#6bb8e8]">{siteConfig.stats.yearsExperience}</p>
+                <p className="text-sm text-[#9dd1f1]">Anos de experiência</p>
               </div>
             </div>
           </div>
@@ -81,15 +81,15 @@ export default function About() {
               Sobre a <span className="text-gradient">Cold Service</span>
             </h2>
 
-            <div className="space-y-6 text-[#9dd1f1]/80 text-lg leading-relaxed">
+            <div className="space-y-6 text-[#9dd1f1]/85 text-lg leading-relaxed">
               <p>
-                Somos uma empresa especializada em <span className="text-white font-semibold">conserto de geladeiras, máquinas de lavar, cervejeiras, expositores e balcão frio</span> em Recife e região metropolitana. Com anos de experiência no mercado, oferecemos soluções rápidas e eficientes.
+                Somos uma empresa sediada em Camaragibe especializada em <span className="text-white font-semibold">conserto de geladeiras, freezers, máquinas de lavar, cervejeiras, expositores e balcão frio</span> em Recife e toda a Região Metropolitana. Com mais de 15 anos de experiência no mercado, oferecemos soluções rápidas e definitivas.
               </p>
               <p>
-                Nossa equipe atende <span className="text-[#ff6b35] font-semibold">Brastemp, Electrolux, Consul, LG, Samsung</span> e muitas outras, direto na sua casa. Não vendemos peça por fora — entregamos o aparelho gelando de novo, com 90 dias de garantia.
+                Nossa equipe atende <span className="text-[#ff8c5a] font-semibold">Brastemp, Electrolux, Consul, LG, Samsung, Panasonic e Midea</span>, direto na sua casa ou comércio. Não vendemos peça por fora — entregamos o aparelho funcionando perfeitamente, com 90 dias de garantia.
               </p>
               <p>
-                Acreditamos que ninguém deve ficar sem seus equipamentos funcionando. Por isso, oferecemos atendimento rápido, com possibilidade de visita no mesmo dia.
+                Acreditamos que ninguém deve ficar sem seus equipamentos funcionando. Por isso, oferecemos atendimento ágil em até 2 horas, com plantão emergencial 24h.
               </p>
             </div>
 

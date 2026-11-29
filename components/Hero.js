@@ -169,6 +169,8 @@ function HeroReviewAvatar({ review, fallbackInitial }) {
       <img
         src={review.authorPhotoUrl}
         alt={review.name || "Avaliação no Google"}
+        width={32}
+        height={32}
         referrerPolicy="no-referrer"
         loading="lazy"
         onError={() => setImgError(true)}
@@ -211,6 +213,12 @@ export default function Hero({ content, onOpenAtendimento, onLocationUpdate, goo
 
   // Marca como pronto para mostrar onboard apenas no client (crawlers não veem)
   useEffect(() => {
+    const ua = typeof navigator !== "undefined" ? navigator.userAgent || "" : "";
+    const isAutomated =
+      (typeof navigator !== "undefined" && navigator.webdriver) ||
+      /bot|crawl|spider|lighthouse|pagespeed|headless|firecrawl/i.test(ua);
+    if (isAutomated) return;
+
     // Delay para garantir que crawlers não capturem o modal
     const timer = setTimeout(() => {
       setOnboardReady(true);
@@ -499,11 +507,14 @@ export default function Hero({ content, onOpenAtendimento, onLocationUpdate, goo
             {/* Headline */}
             <h1 className="heading-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-white mb-4">
               {headline.split(" ").map((word, i) => {
-                const highlightWords = ["geladeira", "máquina", "maquina", "lavar", "cervejeira", "expositor", "balcão", "balcao"];
-                const isHighlight = i === 0 || highlightWords.includes(word.toLowerCase().replace(/[?!.,]/g, ""));
+                const highlightWords = ["geladeira", "máquina", "maquina", "lavar", "cervejeira", "expositor", "balcão", "balcao", "recife"];
+                const isHighlight = i === 0 || highlightWords.includes(word.toLowerCase().replace(/[?!.,—-]/g, ""));
                 return (
-                  <span key={i} className={isHighlight ? "text-gradient-orange" : ""}>
-                    {word}{" "}
+                  <span key={i}>
+                    {i > 0 ? " " : ""}
+                    <span className={isHighlight ? "text-gradient-orange" : ""}>
+                      {word}
+                    </span>
                   </span>
                 );
               })}

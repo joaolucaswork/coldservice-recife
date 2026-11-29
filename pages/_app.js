@@ -1,6 +1,28 @@
 import "@/styles/globals.css";
 import { useEffect } from "react";
+import { Archivo_Black, DM_Sans, JetBrains_Mono } from "next/font/google";
 import { trackLigacaoTelefone } from "@/lib/oaiq";
+
+const archivoBlack = Archivo_Black({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-archivo-black",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-dm-sans",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
+});
 
 export default function App({ Component, pageProps }) {
   // Delegação global: dispara conversão oaiq em cliques de WhatsApp (wa.me) e ligação (tel:)
@@ -19,5 +41,9 @@ export default function App({ Component, pageProps }) {
     return () => document.removeEventListener("click", handleClick);
   }, []);
 
-  return <Component {...pageProps} />;
+  return (
+    <div className={`${archivoBlack.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}>
+      <Component {...pageProps} />
+    </div>
+  );
 }

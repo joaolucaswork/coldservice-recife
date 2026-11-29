@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { services } from "@/lib/content";
 
 const iconMap = {
@@ -59,9 +60,10 @@ export default function Services({ highlightedService }) {
         {/* Services Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {displayServices.map((service, index) => (
-            <div
+            <Link
               key={service.id}
-              className={`group relative p-8 rounded-2xl transition-all duration-500 ${
+              href={service.href || "/#contato"}
+              className={`group relative block p-8 rounded-2xl transition-all duration-500 ${
                 service.id === highlightedService
                   ? "bg-gradient-to-br from-[#131d35] to-[#1a2744] text-white shadow-2xl shadow-[#131d35]/20 scale-105"
                   : "bg-white hover:bg-gradient-to-br hover:from-[#131d35] hover:to-[#1a2744] hover:text-white shadow-lg hover:shadow-2xl hover:shadow-[#131d35]/20 hover:scale-105"
@@ -87,14 +89,14 @@ export default function Services({ highlightedService }) {
               </div>
 
               {/* Content */}
-              <div className="relative">
+              <div className="relative pr-6">
                 <h3 className={`text-xl font-bold mb-3 transition-colors duration-500 ${
                   service.id === highlightedService ? "text-white" : "text-[#131d35] group-hover:text-white"
                 }`}>
                   {service.title}
                 </h3>
                 <p className={`leading-relaxed transition-colors duration-500 ${
-                  service.id === highlightedService ? "text-[#9dd1f1]/80" : "text-[#6c757d] group-hover:text-[#9dd1f1]/80"
+                  service.id === highlightedService ? "text-[#9dd1f1]/85" : "text-[#495057] group-hover:text-[#9dd1f1]/85"
                 }`}>
                   {service.description}
                 </p>
@@ -113,13 +115,13 @@ export default function Services({ highlightedService }) {
               <div className={`absolute bottom-8 right-8 w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 ${
                 service.id === highlightedService
                   ? "bg-white/10 text-white"
-                  : "bg-transparent text-transparent group-hover:bg-white/10 group-hover:text-white"
-              }`}>
+                  : "bg-[#f8f9fa] text-[#1a2744]/60 group-hover:bg-white/10 group-hover:text-white"
+              }`} aria-hidden="true">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

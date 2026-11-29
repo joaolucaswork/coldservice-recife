@@ -29,6 +29,8 @@ function ReviewerAvatar({ name, photoUrl }) {
       <img
         src={photoUrl}
         alt={name}
+        width={56}
+        height={56}
         referrerPolicy="no-referrer"
         loading="lazy"
         onError={() => setImgError(true)}
@@ -183,7 +185,7 @@ export default function Testimonials({ googleData }) {
 
                 {/* Date + link */}
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[#9dd1f1]/40 text-sm">{review.date}</p>
+                  <p className="text-[#9dd1f1]/70 text-sm">{review.date}</p>
                   {review.isGoogle && review.reviewUrl && (
                     <a
                       href={review.reviewUrl}
